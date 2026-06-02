@@ -1,5 +1,6 @@
 import { useState, useCallback } from 'react';
-import { FileDown, Shield, Zap, AlertCircle } from 'lucide-react';
+import { FileDown, Shield, Zap, AlertCircle, Scissors, FileText } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { FileUploader } from '../components/FileUploader';
 import { CompressionSettings } from '../components/CompressionSettings';
 import { CompressionProgress } from '../components/CompressionProgress';
@@ -112,6 +113,22 @@ export function Home() {
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
       <div className="max-w-2xl mx-auto px-4 py-8">
         <header className="text-center mb-10">
+          <div className="flex justify-end gap-2 mb-4">
+            <Link
+              to="/split"
+              className="flex items-center gap-2 px-4 py-2 bg-green-500 text-white rounded-lg hover:bg-green-600 transition-colors"
+            >
+              <Scissors className="w-4 h-4" />
+              PDF拆分
+            </Link>
+            <Link
+              to="/merge"
+              className="flex items-center gap-2 px-4 py-2 bg-purple-500 text-white rounded-lg hover:bg-purple-600 transition-colors"
+            >
+              <FileText className="w-4 h-4" />
+              PDF合并
+            </Link>
+          </div>
           <div className="inline-flex items-center justify-center p-3 bg-blue-100 rounded-2xl mb-4">
             <FileDown className="w-10 h-10 text-blue-600" />
           </div>
